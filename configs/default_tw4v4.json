@@ -1,0 +1,17 @@
+{
+  "game_mode": "Treasure Wars",
+  "mode_type": "4v4",
+  "team_count": 2,
+  "players_per_team": 4,
+  "max_players": 8,
+  "friendly_fire": false,
+  "chest_refill": true,
+  "chest_refill_time": 300,
+  "respawn_time": 5,
+  "treasure_respawn": true,
+  "fall_damage": true,
+  "pvp_enabled": true,
+  "game_time_limit": 1200,
+  "sudden_death": true,
+  "sudden_death_time": 900
+}
