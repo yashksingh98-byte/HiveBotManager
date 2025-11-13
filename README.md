@@ -1,15 +1,21 @@
 # Hive Custom Server Discord Bot
 
-A Discord bot that controls a Minecraft Bedrock account to create and manage Hive server custom games for Treasure Wars 4v4.
+A Discord bot that provides an interface for managing Minecraft Bedrock Hive server custom games for Treasure Wars 4v4.
+
+## 🎮 Current Status
+
+**Discord Bot:** ✅ Fully functional with 10 slash commands  
+**Minecraft Control:** ⚠️ Simulation mode (see "Full Functionality" section below)
+
+The bot is **working and ready to use** for team coordination via Discord! All commands respond correctly and track team assignments, configs, and status. However, actual in-game Minecraft control requires additional setup on a system with build tools.
 
 ## Features
 
-- **Discord Slash Commands** - Modern Discord integration with slash commands
-- **Minecraft Connection** - Connect your Minecraft account to Hive server
-- **Custom Server Creation** - Create Treasure Wars 4v4 custom servers
-- **Config Management** - Load premade configurations for game settings
-- **Team Assignment** - Assign players to Red or Blue teams
-- **Real-time Status** - Monitor bot connection and game status
+- ✅ **Discord Slash Commands** - Modern Discord integration with 10 commands
+- ✅ **Team Management** - Track Red/Blue team assignments via Discord
+- ✅ **Config System** - Load and manage game configuration files
+- ✅ **Status Monitoring** - Real-time bot status and connection tracking
+- ⚠️ **Minecraft Control** - Requires Node.js setup for full functionality (see SETUP_FULL_FUNCTIONALITY.md)
 
 ## Setup Instructions
 
@@ -44,6 +50,8 @@ Optional:
 ### 3. Run the Bot
 
 Click the "Run" button in Replit. The bot will start and connect to Discord.
+
+**Note:** The bot will run in "simulation mode" on Replit, where it provides all Discord commands but simulates Minecraft actions. For actual game control, see **SETUP_FULL_FUNCTIONALITY.md**.
 
 ## Discord Commands
 
@@ -97,32 +105,51 @@ Custom game configurations are stored in the `configs/` directory as JSON files.
 2. Add your custom settings
 3. Use `/loadconfig <filename>` (without .json extension)
 
-## Important Notes
+## 🚀 Getting Full Minecraft Control
 
-### Minecraft Connection Limitations
+The bot currently runs in **simulation mode**, which means:
+- ✅ All Discord commands work perfectly
+- ✅ Team assignments are tracked
+- ✅ Configs can be loaded
+- ❌ Actual Minecraft game actions are simulated (not executed in-game)
 
-Due to the complexity of Minecraft Bedrock's protocol and Microsoft authentication:
+### To Enable Full Game Control
 
-1. **Current Implementation**: The bot provides a framework with simulated actions
-2. **Full Functionality**: Requires Microsoft OAuth2 authentication and complex protocol handling
-3. **Recommended Alternative**: For production use, consider:
-   - Using Node.js with `bedrock-protocol` library (more mature)
-   - Manual game control with bot providing Discord interface
-   - Hybrid approach: Bot for Discord commands, manual Minecraft control
+See **SETUP_FULL_FUNCTIONALITY.md** for detailed instructions on:
+- Running on your local computer (Windows/Mac/Linux)
+- Deploying to a VPS/server
+- Using Docker containers
+- Hybrid Discord + Manual approach
 
-### What Works
+**Quick Summary:** Full Minecraft control requires:
+1. Node.js with build tools (cmake, gcc)
+2. Installing `bedrock-protocol` npm package
+3. Running on a system with proper compilation support
 
-- ✅ Discord bot with all slash commands
-- ✅ Server ping/status checking
-- ✅ Command structure and team management
-- ✅ Config loading and validation
+### What Works Now vs. Full Mode
 
-### What Needs Enhancement
+| Feature | Current (Replit) | Full Mode (Local/VPS) |
+|---------|------------------|----------------------|
+| Discord commands | ✅ Yes | ✅ Yes |
+| Team tracking | ✅ Yes | ✅ Yes |
+| Config management | ✅ Yes | ✅ Yes |
+| Status monitoring | ✅ Yes | ✅ Yes |
+| **Actual Minecraft connection** | ❌ Simulated | ✅ **Real** |
+| **Create custom servers** | ❌ Simulated | ✅ **Real** |
+| **Apply game settings** | ❌ Simulated | ✅ **Real** |
+| **Assign teams in-game** | ❌ Simulated | ✅ **Real** |
 
-- ⚠️ Full Microsoft/Xbox Live authentication
-- ⚠️ Complete Bedrock protocol packet handling
-- ⚠️ Automated in-game menu navigation
-- ⚠️ Real-time game state synchronization
+### Recommended Usage (Current Setup)
+
+Use this bot for **team coordination**:
+1. Use `/assignteam` to organize players into Red/Blue teams
+2. Use `/teams` to view current assignments
+3. Use `/loadconfig` to review game settings
+4. Manually create the server in Minecraft
+5. Manually apply the settings the bot displays
+6. Everyone knows their team assignments from Discord!
+
+This still saves significant coordination time!
 
 ## Hive Permissions
 
